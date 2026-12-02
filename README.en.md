@@ -83,6 +83,7 @@ node skills/mapa/scripts/mapa.mjs ready
 Instead of a new artifact for every round of questions, the project keeps a few **fixed pages**, one per person or team (for example Finance, Product, Me), made from [`skills/mapa/assets/perguntas-template.html`](skills/mapa/assets/perguntas-template.html) and listed in `paginas` in the map. The questions live in the artifact database, so asking something new does not require republishing the page.
 
 - One collapsible menu per subject, closed when the page opens, sorted by priority; inside, the questions with options, the recommended one marked, "I don't know, forward to: [another page]" and "Other" (free text), a note field and a "See the context" button.
+- No save button: an option saves on click, forwarding when the page is chosen, "Other" and the note 0.7 s after typing stops; each question shows "Saved." or the error, and the top shows "N of M answered".
 - Subject priority:
   - **baixa** (low): a new module with only a study done, or not even that;
   - **media** (medium): can wait without getting in the way now, or belongs to a phase 2;

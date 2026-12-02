@@ -81,6 +81,7 @@ node skills/mapa/scripts/mapa.mjs ready
 Em vez de um artifact novo para cada rodada de perguntas, o projeto tem poucas **páginas fixas**, uma por pessoa ou equipe (por exemplo Financeiro, Produto, Eu), feitas com [`skills/mapa/assets/perguntas-template.html`](skills/mapa/assets/perguntas-template.html) e listadas em `paginas` no mapa. As perguntas ficam no banco do artifact, então perguntar algo novo não exige publicar a página de novo.
 
 - Um menu recolhível por assunto, fechado ao abrir, em ordem de prioridade; dentro, as perguntas com opções, a recomendada marcada, "Não sei, encaminhar para: [outra página]" e "Outro" (texto livre), observação e botão "Ver o contexto".
+- Sem botão de gravar: a opção grava ao clicar, o encaminhamento ao escolher a página, "Outro" e a observação 0,7 s depois de parar de digitar; cada pergunta mostra "Gravado." ou o erro, e o topo mostra "N de M respondidas".
 - Prioridade do assunto:
   - **baixa**: módulo novo, só com o estudo feito ou nem isso;
   - **média**: dá para esperar sem atrapalhar agora, ou é de uma fase 2;

@@ -193,9 +193,9 @@ const DESTINOS = __DESTINOS__;
 const TEXTOS = {
   pt: {
     locale: 'pt-BR',
-    sub: 'Perguntas para você responder, separadas por assunto. Clique no assunto para abrir. Se uma pergunta não for sua, marque "Não sei, encaminhar para" e escolha quem deve responder.',
+    sub: 'Perguntas para você responder, separadas por assunto. Clique no assunto para abrir. Se uma pergunta não for sua, marque "Não sei, encaminhar para" e escolha quem deve responder. Cada resposta é gravada sozinha, na hora.',
     carregando: 'Carregando as perguntas...', filtro: 'Mostrar só as que faltam responder', progresso: 'Perguntas respondidas',
-    faltamResp: ' faltam responder', respondidas: ' respondidas', assunto: (n) => n === 1 ? ' assunto' : ' assuntos',
+    faltamResp: ' faltam responder', respondidas: (t) => ` de ${t} respondidas`, assunto: (n) => n === 1 ? ' assunto' : ' assuntos',
     nenhuma: 'Nenhuma pergunta por enquanto', nenhumaDet: 'Quando alguém precisar de uma resposta sua, o assunto aparece aqui.',
     tudo: 'Tudo respondido', tudoDet: 'Não falta nenhuma resposta. Desmarque o filtro para ver as respostas dadas.',
     assuntoPadrao: 'Assunto', perguntas: (n) => n === 1 ? '1 pergunta' : `${n} perguntas`, desde: ' · desde ',
@@ -203,11 +203,13 @@ const TEXTOS = {
     verContexto: 'Ver o contexto', contexto: 'Contexto', fechar: 'Fechar', material: 'Ver o material',
     recomendado: 'Recomendado', naoSei: 'Não sei, encaminhar para:', encaminharPara: 'Encaminhar para', escolha: 'Escolha...',
     outro: 'Outro', outroPh: 'Escreva a sua resposta', obs: 'Observação', obsPh: 'Opcional',
-    salvar: 'Salvar resposta', atualizar: 'Atualizar resposta', salvando: 'Salvando...',
-    respondidaEm: (d) => `Respondida em ${d}`, por: ' por ', as: ' às ',
-    semPermissao: 'Você não tem permissão para responder nesta página.', erroSalvar: 'Não foi possível salvar. Tente de novo.',
+    gravando: 'Gravando...', gravado: 'Gravado.',
+    respondidaEm: (d) => `Gravado em ${d}`, por: ' por ', as: ' às ',
+    escolhaDestino: 'Escolha para quem encaminhar.', escrevaOutro: 'Escreva a resposta em "Outro" para gravar.',
+    escolhaOpcao: 'Escolha uma opção para gravar a observação.', semBancoAgora: 'Sem ligação com o banco da página: nada foi gravado.',
+    semPermissao: 'Você não tem permissão para responder nesta página.', erroSalvar: 'Não foi possível gravar. Clique de novo na opção ou continue digitando para tentar outra vez.',
     encaminhada: (n) => `Encaminhada para ${n}. Quem cuida do mapa decide se a pergunta vai para a página de lá.`,
-    semLogin: 'Não foi possível carregar. Entre com a sua conta e abra a página de novo.',
+    semLogin: 'Não foi possível ligar ao banco da página: nada será gravado. Entre com a sua conta e abra a página de novo.',
     erroLer: 'Não foi possível ler as perguntas agora. Abra a página de novo em alguns minutos.',
     prio: {
       urgente: ['Urgente: desenvolvimento travado nessas pendências', 'Está travando uma tarefa ou um assunto, e não há mais nada para passar na frente.'],
@@ -218,9 +220,9 @@ const TEXTOS = {
   },
   en: {
     locale: 'en',
-    sub: 'Questions for you to answer, grouped by subject. Click a subject to open it. If a question is not yours, choose "I don\'t know, forward to" and pick who should answer.',
+    sub: 'Questions for you to answer, grouped by subject. Click a subject to open it. If a question is not yours, choose "I don\'t know, forward to" and pick who should answer. Every answer is saved on its own, right away.',
     carregando: 'Loading the questions...', filtro: 'Show only the unanswered ones', progresso: 'Questions answered',
-    faltamResp: ' left to answer', respondidas: ' answered', assunto: (n) => n === 1 ? ' subject' : ' subjects',
+    faltamResp: ' left to answer', respondidas: (t) => ` of ${t} answered`, assunto: (n) => n === 1 ? ' subject' : ' subjects',
     nenhuma: 'No questions for now', nenhumaDet: 'When someone needs an answer from you, the subject shows up here.',
     tudo: 'All answered', tudoDet: 'Nothing is left to answer. Clear the filter to see the answers given.',
     assuntoPadrao: 'Subject', perguntas: (n) => n === 1 ? '1 question' : `${n} questions`, desde: ' · since ',
@@ -228,11 +230,13 @@ const TEXTOS = {
     verContexto: 'See the context', contexto: 'Context', fechar: 'Close', material: 'See the material',
     recomendado: 'Recommended', naoSei: 'I don\'t know, forward to:', encaminharPara: 'Forward to', escolha: 'Choose...',
     outro: 'Other', outroPh: 'Write your answer', obs: 'Note', obsPh: 'Optional',
-    salvar: 'Save answer', atualizar: 'Update answer', salvando: 'Saving...',
-    respondidaEm: (d) => `Answered on ${d}`, por: ' by ', as: ' at ',
-    semPermissao: 'You do not have permission to answer on this page.', erroSalvar: 'Could not save. Try again.',
+    gravando: 'Saving...', gravado: 'Saved.',
+    respondidaEm: (d) => `Saved on ${d}`, por: ' by ', as: ' at ',
+    escolhaDestino: 'Choose who to forward it to.', escrevaOutro: 'Write the answer in "Other" to save it.',
+    escolhaOpcao: 'Choose an option to save the note.', semBancoAgora: 'No connection to the page database: nothing was saved.',
+    semPermissao: 'You do not have permission to answer on this page.', erroSalvar: 'Could not save. Click the option again or keep typing to retry.',
     encaminhada: (n) => `Forwarded to ${n}. The map owner decides whether the question moves to that page.`,
-    semLogin: 'Could not load. Sign in with your account and open the page again.',
+    semLogin: 'Could not connect to the page database: nothing will be saved. Sign in with your account and open the page again.',
     erroLer: 'Could not read the questions now. Open the page again in a few minutes.',
     prio: {
       urgente: ['Urgent: development blocked by these pending items', 'It is blocking a task or a subject, and there is nothing else to work on first.'],
@@ -272,6 +276,10 @@ let db = null, user = null, meuId = null, desenhou = false;
 const acabaram = new Set();
 const abertos = guardado('abertos', {});
 const rascunhos = {};
+// Autosave, no save button: status shown on each question, typing waits (0.7 s), pending saves (flushed if the page
+// is hidden) and the questions answered on this visit (the "only unanswered" filter keeps them on screen).
+const estados = {}, esperas = {}, adiadas = {}, nestaVisita = new Set();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') for (const f of Object.values(adiadas)) f(); });
 const soPend = $('#so-pendentes');
 soPend.checked = guardado('soPendentes', false);
 soPend.addEventListener('change', () => { guardar('soPendentes', soPend.checked); desenhar(); });
@@ -294,6 +302,10 @@ const ordenar = (lista) => lista.sort((x, y) => (x.ordem ?? 0) - (y.ordem ?? 0) 
 function desenhar() {
   const caixa = $('#assuntos');
   if (!db || !(carregou.a && carregou.p && carregou.r)) return;
+  // Redraw on every save without losing the place: keep the focused field and the caret and give them back at the end.
+  const foco = document.activeElement;
+  const idFoco = foco && foco.id && caixa.contains(foco) ? foco.id : null;
+  const cursor = foco && foco.tagName === 'TEXTAREA' ? [foco.selectionStart, foco.selectionEnd, foco.scrollTop] : null;
   const totalP = perguntas.length, respondidas = perguntas.filter((p) => respostas[p.id]).length;
   const pct = totalP ? Math.round(respondidas * 100 / totalP) : 0;
   $('#progresso').setAttribute('aria-valuenow', String(pct));
@@ -301,7 +313,7 @@ function desenhar() {
   if (!desenhou) { desenhou = true; document.body.classList.add('entrada'); setTimeout(() => document.body.classList.remove('entrada'), 1600); }
   $('#contas').replaceChildren(
     el('span', { class: 'pend' }, el('b', { text: String(totalP - respondidas) }), T.faltamResp),
-    el('span', { class: 'resp' }, el('b', { text: String(respondidas) }), T.respondidas),
+    el('span', { class: 'resp' }, el('b', { text: String(respondidas) }), T.respondidas(totalP)),
     el('span', {}, el('b', { text: String(assuntos.length) }), T.assunto(assuntos.length)));
   if (!assuntos.length) {
     caixa.replaceChildren(el('div', { class: 'vazio' }, el('strong', { text: T.nenhuma }), T.nenhumaDet));
@@ -311,11 +323,13 @@ function desenhar() {
   for (const a of assuntos) {
     let lista = perguntas.filter((p) => p.assunto === a.id);
     const falta = lista.filter((p) => !respostas[p.id]).length;
-    if (soPend.checked) lista = lista.filter((p) => !respostas[p.id]);
+    if (soPend.checked) lista = lista.filter((p) => !respostas[p.id] || nestaVisita.has(p.id));
     if (soPend.checked && !lista.length) continue;
-    const det = el('details', { class: 'assunto' + (a.prioridade === 'urgente' ? ' urgente' : ''), open: abertos[a.id] ?? false, style: `--e:${Math.min(frag.length + 3, 12)}` });
+    let nasceuAberto = abertos[a.id] ?? false; // the "toggle" of a subject born open does not replay the animation on every save
+    const det = el('details', { class: 'assunto' + (a.prioridade === 'urgente' ? ' urgente' : ''), open: nasceuAberto, style: `--e:${Math.min(frag.length + 3, 12)}` });
     const corpo = el('div', { class: 'a-corpo' });
     det.addEventListener('toggle', () => {
+      if (nasceuAberto) { nasceuAberto = false; if (det.open) return; }
       abertos[a.id] = det.open; guardar('abertos', abertos);
       if (det.open) {
         [...corpo.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 8)));
@@ -341,12 +355,18 @@ function desenhar() {
     frag.push(det);
   }
   caixa.replaceChildren(...(frag.length ? frag : [el('div', { class: 'vazio' }, el('strong', { text: T.tudo }), T.tudoDet)]));
+  if (idFoco) {
+    const n = document.getElementById(idFoco);
+    if (n) { n.focus({ preventScroll: true }); if (cursor) { try { n.setSelectionRange(cursor[0], cursor[1]); n.scrollTop = cursor[2]; } catch {} } }
+  }
   nomesDosAutores();
 }
 
 function cartao(p) {
   const r = respostas[p.id];
-  const rasc = rascunhos[p.id] || (rascunhos[p.id] = r ? { opcao: r.opcao, outro: r.outro || '', encaminhar: r.encaminhar || '', obs: r.obs || '' } : { opcao: '', outro: '', encaminhar: '', obs: '' });
+  // An answer saved by someone else (or another tab) replaces the draft, unless typing is still waiting to be saved.
+  if (rascunhos[p.id] && r && rascunhos[p.id].base !== r.em && !esperas[p.id]) { delete rascunhos[p.id]; estados[p.id] = null; }
+  const rasc = rascunhos[p.id] || (rascunhos[p.id] = r ? { opcao: r.opcao, outro: r.outro || '', encaminhar: r.encaminhar || '', obs: r.obs || '', base: r.em } : { opcao: '', outro: '', encaminhar: '', obs: '', base: '' });
   const nome = 'p-' + String(p.id).replace(/[^\w-]/g, '_');
   const card = el('article', { class: 'pergunta' + (r ? ' respondida' : '') + (r && acabaram.has(p.id) ? ' acabou' : '') });
   if (r && acabaram.has(p.id)) acabaram.delete(p.id);
@@ -356,14 +376,40 @@ function cartao(p) {
   if (plink) card.append(el('p', { class: 'p-link' }, el('a', { href: plink, target: '_blank', rel: 'noopener', text: p.link_texto || T.material })));
 
   const fs = el('fieldset', { class: 'opcoes' }, el('legend', { class: 'sr', text: p.texto || '' }));
-  const botao = el('button', { type: 'button', class: 'salvar', text: r ? T.atualizar : T.salvar });
-  const estado = el('span', { class: 'estado' });
-  const validar = () => {
-    botao.disabled = !(rasc.opcao && !(rasc.opcao === 'nao_sei' && !rasc.encaminhar) && !(rasc.opcao === 'outro' && !rasc.outro.trim()));
+  const estado = el('span', { class: 'estado', id: `${nome}-estado`, 'aria-live': 'polite' });
+  // Autosave: an option saves on click; forwarding, when the page is chosen; "Other" and the note, 0.7 s after typing stops.
+  // Same document as before in respostas/<id>: opcao, outro, encaminhar, obs, por, em, pergunta.
+  const mostrar = (cls, txt) => {
+    estados[p.id] = txt ? { cls, txt } : null;
+    const n = document.getElementById(`${nome}-estado`) || estado;
+    n.className = 'estado' + (cls ? ' ' + cls : ''); n.textContent = txt || ''; delete n.dataset.autor;
   };
+  const gravar = async () => {
+    clearTimeout(esperas[p.id]); delete esperas[p.id]; delete adiadas[p.id];
+    if (!rasc.opcao) { mostrar('', rasc.obs.trim() ? T.escolhaOpcao : ''); return; }
+    if (rasc.opcao === 'nao_sei' && !rasc.encaminhar) { mostrar('erro', T.escolhaDestino); return; }
+    if (rasc.opcao === 'outro' && !rasc.outro.trim()) { mostrar('', T.escrevaOutro); return; }
+    if (!db) { mostrar('erro', T.semBancoAgora); return; }
+    const dado = { opcao: rasc.opcao, outro: rasc.opcao === 'outro' ? rasc.outro.trim() : '', encaminhar: rasc.opcao === 'nao_sei' ? rasc.encaminhar : '',
+      obs: rasc.obs.trim(), por: meuId || '', em: new Date().toISOString(), pergunta: p.texto || '' };
+    const primeira = !respostas[p.id];
+    rasc.base = dado.em; nestaVisita.add(p.id);
+    if (primeira) acabaram.add(p.id);
+    mostrar('', T.gravando);
+    try {
+      await db.collection('respostas').doc(p.id).set(dado);
+      if (rasc.base === dado.em) mostrar('ok', T.gravado);
+    } catch (e) {
+      if (primeira) acabaram.delete(p.id);
+      if (rasc.base === dado.em) mostrar('erro', e && e.code === 'not_granted' ? T.semPermissao : T.erroSalvar);
+    }
+  };
+  const adiar = () => { clearTimeout(esperas[p.id]); esperas[p.id] = setTimeout(gravar, 700); adiadas[p.id] = gravar; };
   const radio = (valor, idx) => {
     const i = el('input', { type: 'radio', name: nome, id: `${nome}-${idx}`, value: valor, checked: rasc.opcao === valor });
-    i.addEventListener('change', () => { rasc.opcao = valor; validar(); estado.textContent = ''; });
+    // click also covers clicking again after an error; change covers browsers that fire no click on arrow keys.
+    i.addEventListener('click', () => { const mudou = rasc.opcao !== valor; rasc.opcao = valor; if (mudou || (estados[p.id] && estados[p.id].cls === 'erro')) gravar(); });
+    i.addEventListener('change', () => { if (rasc.opcao !== valor) { rasc.opcao = valor; gravar(); } });
     return i;
   };
   (p.opcoes || []).forEach((o, idx) => {
@@ -376,31 +422,25 @@ function cartao(p) {
   if (destinos.length) {
     const sel = el('select', { id: `${nome}-dest`, 'aria-label': T.encaminharPara }, el('option', { value: '', text: T.escolha }),
       ...destinos.map((d) => el('option', { value: d.id, text: d.nome, selected: rasc.encaminhar === d.id })));
-    sel.addEventListener('change', () => { rasc.encaminhar = sel.value; if (sel.value) { rasc.opcao = 'nao_sei'; fs.querySelector(`#${nome}-ns`).checked = true; } validar(); });
+    sel.addEventListener('change', () => { rasc.encaminhar = sel.value; if (sel.value) { rasc.opcao = 'nao_sei'; fs.querySelector(`#${nome}-ns`).checked = true; } if (rasc.opcao === 'nao_sei') gravar(); });
     fs.append(el('label', { class: 'opcao fixa', for: `${nome}-ns` }, radio('nao_sei', 'ns'), el('span', { class: 'o-txt', text: T.naoSei }), el('span', { class: 'extra' }, sel)));
   }
   // Other: always the last option, free text.
   const outro = el('textarea', { id: `${nome}-outro`, placeholder: T.outroPh, rows: '2' });
   outro.value = rasc.outro;
-  outro.addEventListener('input', () => { rasc.outro = outro.value; if (outro.value.trim()) { rasc.opcao = 'outro'; fs.querySelector(`#${nome}-ot`).checked = true; } validar(); });
+  outro.addEventListener('input', () => { rasc.outro = outro.value; if (outro.value.trim()) { rasc.opcao = 'outro'; fs.querySelector(`#${nome}-ot`).checked = true; } if (rasc.opcao === 'outro') adiar(); });
   fs.append(el('label', { class: 'opcao fixa', for: `${nome}-ot` }, radio('outro', 'ot'), el('span', { class: 'o-txt', text: T.outro }), el('span', { class: 'extra', style: 'width:100%' }, outro)));
   card.append(fs);
 
   const obs = el('textarea', { id: `${nome}-obs`, rows: '2', placeholder: T.obsPh });
   obs.value = rasc.obs;
-  obs.addEventListener('input', () => { rasc.obs = obs.value; validar(); });
+  obs.addEventListener('input', () => { rasc.obs = obs.value; adiar(); });
   card.append(el('div', { class: 'obs' }, el('label', { for: `${nome}-obs`, text: T.obs }), obs));
 
-  if (r) { estado.className = 'estado ok'; estado.dataset.autor = r.por || ''; estado.textContent = T.respondidaEm(fmtData(r.em)); }
-  botao.addEventListener('click', async () => {
-    botao.disabled = true; estado.className = 'estado'; estado.textContent = T.salvando;
-    const dado = { opcao: rasc.opcao, outro: rasc.opcao === 'outro' ? rasc.outro.trim() : '', encaminhar: rasc.opcao === 'nao_sei' ? rasc.encaminhar : '',
-      obs: rasc.obs.trim(), por: meuId || '', em: new Date().toISOString(), pergunta: p.texto || '' };
-    try { await db.collection('respostas').doc(p.id).set(dado); delete rascunhos[p.id]; acabaram.add(p.id); }
-    catch (e) { estado.className = 'estado erro'; estado.textContent = e && e.code === 'not_granted' ? T.semPermissao : T.erroSalvar; validar(); }
-  });
-  validar();
-  card.append(el('div', { class: 'acoes' }, botao, estado));
+  const est = estados[p.id];
+  if (est) { estado.className = 'estado' + (est.cls ? ' ' + est.cls : ''); estado.textContent = est.txt; }
+  else if (r) { estado.className = 'estado ok'; estado.dataset.autor = r.por || ''; estado.textContent = T.respondidaEm(fmtData(r.em)); }
+  card.append(el('div', { class: 'acoes' }, estado));
   if (r && r.opcao === 'nao_sei' && r.encaminhar) card.append(el('p', { class: 'estado', text: T.encaminhada(nomeDestino(r.encaminhar)) }));
   return card;
 }
@@ -442,7 +482,7 @@ async function nomesDosAutores() {
 }
 
 (async () => {
-  const falhou = () => $('#contas').replaceChildren(el('span', { text: T.semLogin }));
+  const falhou = () => $('#contas').replaceChildren(el('span', { class: 'estado erro', text: T.semLogin }));
   const limite = setTimeout(() => { if (!db) falhou(); }, 10000);
   try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch {}
   clearTimeout(limite);
